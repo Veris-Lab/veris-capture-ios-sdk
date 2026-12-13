@@ -43,10 +43,10 @@ import VerisCaptureSDK
 
 VerisCapture.initialise(
     config: VerisConfig(licenseKey: "veris_sandbox_xxxx", initNonce: nonceFromBackend)
-) { result in
+) { [weak self] result in
     switch result {
     case .ready, .gracePeriod:   break
-    case .subscriptionExpired:   showRenewalPrompt()
+    case .subscriptionExpired:   self?.showRenewalPrompt()
     case .validationUnavailable: break      // offline on the very first launch: retry when online
     case .initError(let message): print(message)
     @unknown default:            break
